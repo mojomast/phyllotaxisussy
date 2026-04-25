@@ -1,0 +1,28 @@
+{
+  "requests": [
+    {
+      "name": "sunflower-knit-55",
+      "domain": "knit",
+      "plantType": "sunflower",
+      "count": 55,
+      "palette": ["#1b4332", "#2d6a4f", "#52b788", "#ffd166"],
+      "constraints": { "yarnWeight": "DK", "repeat": "shawl border" }
+    },
+    {
+      "name": "pinecone-rhythm-34",
+      "domain": "music",
+      "plantType": "pinecone",
+      "count": 34,
+      "constraints": { "tempo": 96, "meter": "13/8" }
+    },
+    {
+      "name": "succulent-journal-89",
+      "domain": "journal",
+      "plantType": "succulent",
+      "count": 89,
+      "width": 1000,
+      "height": 800,
+      "constraints": { "page": "A5 spread", "theme": "weekly reflection" }
+    }
+  ]
+}

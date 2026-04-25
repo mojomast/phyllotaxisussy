@@ -1,0 +1,37 @@
+name: Phyllotaxis Plant Spiral Creativity
+description: Generate phyllotaxis creative pattern SVG, JSON, and Markdown artifacts from request files.
+author: Nous Research
+inputs:
+  input-dir:
+    description: Directory containing JSON, YAML, or CSV creative pattern request files.
+    required: false
+    default: examples
+  output-dir:
+    description: Directory where generated artifacts will be written.
+    required: false
+    default: out
+  report-file:
+    description: Markdown report path to write.
+    required: false
+    default: PHYLLOTAXIS-REPORT.md
+  formats:
+    description: Comma-separated output formats: svg,json,md.
+    required: false
+    default: svg,json,md
+runs:
+  using: composite
+  steps:
+    - name: Install dependencies
+      shell: bash
+      run: npm install
+      working-directory: ${{ github.action_path }}
+    - name: Build action CLI
+      shell: bash
+      run: npm run build
+      working-directory: ${{ github.action_path }}
+    - name: Generate phyllotaxis artifacts
+      shell: bash
+      run: node ${{ github.action_path }}/dist/cli.js --input "${{ inputs.input-dir }}" --output "${{ inputs.output-dir }}" --report "${{ inputs.report-file }}" --formats "${{ inputs.formats }}"
+branding:
+  icon: aperture
+  color: green
